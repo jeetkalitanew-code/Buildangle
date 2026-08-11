@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Solutions | Build Angle</title>
+<meta name="description" content="Explore Build Angle's insurance solutions — life, health, motor, general and business insurance — with personalized enquiry assistance.">
+<link rel="canonical" href="https://buildangle.in/insurance.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insurance Solutions | Build Angle">
+<meta property="og:description" content="Insurance assistance for individuals, families and businesses.">
+<meta property="og:url" content="https://buildangle.in/insurance.html">
+<meta property="og:site_name" content="Build Angle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Insurance Solutions | Build Angle">
+<meta name="twitter:description" content="Insurance assistance for individuals, families and businesses.">
+<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-whatsapp-message="Hello, I would like assistance regarding insurance.">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header id="site-header" class="site-header"></header>
+
+<main id="main-content" tabindex="-1">
+  <section class="page-header is-insurance">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="index.html">Home</a></li><li><span aria-hidden="true">/</span> Insurance</li></ol>
+      </nav>
+      <h1>Insurance Solutions for What Matters Most</h1>
+      <p>Explore insurance options with personalized assistance for individuals, families and businesses.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow is-insurance">Insurance Categories</span>
+        <h2>Choose a Category to Explore</h2>
+      </div>
+      <div class="grid grid-4" id="insuranceGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="cta-banner is-insurance reveal">
+        <div>
+          <h2>Need Help Choosing a Policy?</h2>
+          <p>Our team can help you understand available options and guide you through the enquiry process.</p>
+        </div>
+        <a href="#insurance-enquiry" class="btn btn-ghost">Talk to an Insurance Advisor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSURANCE ENQUIRY FORM -->
+  <section class="section" id="insurance-enquiry">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow is-insurance">Request Assistance</span>
+        <h2>Insurance Enquiry</h2>
+        <p>Tell us a little about your requirement and our team will reach out.</p>
+      </div>
+      <div class="form-card reveal" style="max-width:760px;margin-inline:auto;">
+        <form id="insuranceForm" class="site-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="insName">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="insName" name="name" required autocomplete="name">
+              <span class="form-error" id="insNameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="insMobile">Mobile Number <span aria-hidden="true">*</span></label>
+              <input type="tel" id="insMobile" name="mobile" required inputmode="numeric" autocomplete="tel">
+              <span class="form-error" id="insMobileError"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="insEmail">Email</label>
+              <input type="email" id="insEmail" name="email" autocomplete="email">
+              <span class="form-error" id="insEmailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="insCity">City</label>
+              <input type="text" id="insCity" name="city" autocomplete="address-level2">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="insType">Insurance Type <span aria-hidden="true">*</span></label>
+            <select id="insType" name="insuranceType" required>
+              <option value="">Select insurance type</option>
+              <option>Life</option>
+              <option>Health</option>
+              <option>Motor</option>
+              <option>General</option>
+              <option>Business</option>
+              <option>Other</option>
+            </select>
+            <span class="form-error" id="insTypeError"></span>
+          </div>
+          <div class="form-row">
+            <fieldset class="form-group">
+              <label>Do you have a current policy?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="currentPolicy" value="Yes"> Yes</label>
+                <label><input type="radio" name="currentPolicy" value="No" checked> No</label>
+              </div>
+            </fieldset>
+            <fieldset class="form-group">
+              <label>Is this for policy renewal?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="renewalRequired" value="Yes"> Yes</label>
+                <label><input type="radio" name="renewalRequired" value="No" checked> No</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="form-group">
+            <label for="insContactMethod">Preferred Contact Method</label>
+            <select id="insContactMethod" name="preferredContactMethod">
+              <option>Phone Call</option>
+              <option>WhatsApp</option>
+              <option>Email</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="insMessage">Message</label>
+            <textarea id="insMessage" name="message" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-insurance btn-block">Request Insurance Assistance</button>
+          <p class="form-success" id="insSuccess" role="status" hidden tabindex="-1">Thank you. Our team will contact you shortly.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow is-insurance">FAQ</span>
+        <h2>Insurance Questions</h2>
+      </div>
+      <div class="accordion" data-faq-category="insurance" style="max-width:760px;margin-inline:auto;"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="disclaimer-box reveal">
+        <strong>Regulatory Disclaimer:</strong> Insurance products and services are subject to applicable terms, conditions, exclusions and regulatory requirements. Please review the relevant policy documents carefully before making a decision. Build Angle provides enquiry and guidance assistance only.
+        <br><br>
+        <em>[If Build Angle operates as an insurance intermediary: Intermediary Name — placeholder; License/Registration Number — placeholder; Regulator — placeholder. Replace with verified details before publishing.]</em>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="data/services.js"></script>
+<script src="data/insurance.js"></script>
+<script src="data/faqs.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const grid = document.getElementById("insuranceGrid");
+    if (grid) {
+      grid.innerHTML = INSURANCE_CATEGORIES.map(function (s) {
+        return `<article class="card service-card is-insurance reveal">
+          <span class="icon-wrap"><i class="fa-solid ${s.icon}" aria-hidden="true"></i></span>
+          <h3>${s.title}</h3>
+          <p>${s.description}</p>
+          <a href="${s.slug}" class="card-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>`;
+      }).join("");
+      initScrollReveal();
+    }
+  });
+</script>
+</body>
+</html>

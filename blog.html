@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources &amp; Blog | Build Angle</title>
+<meta name="description" content="Articles and resources on business consultancy, tax and compliance, government tender, GeM, insurance, finance and government schemes from Build Angle.">
+<link rel="canonical" href="https://buildangle.in/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resources & Blog | Build Angle">
+<meta property="og:description" content="Articles and resources across business, tax, tender, GeM and insurance topics.">
+<meta property="og:url" content="https://buildangle.in/blog.html">
+<meta property="og:site_name" content="Build Angle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Resources & Blog | Build Angle">
+<meta name="twitter:description" content="Articles and resources across business, tax, tender, GeM and insurance topics.">
+<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-whatsapp-message="Hello, I have a question about one of your articles.">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header id="site-header" class="site-header"></header>
+
+<main id="main-content" tabindex="-1">
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="index.html">Home</a></li><li><span aria-hidden="true">/</span> Resources</li></ol>
+      </nav>
+      <h1>Resources &amp; Blog</h1>
+      <p>Articles on business, tax and compliance, government tender, GeM, insurance, finance and government schemes.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-4" id="blogGrid" style="margin-bottom:1rem;"></div>
+      <div class="state-block" id="blogEmpty" hidden>
+        <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+        <h2>No Articles Yet</h2>
+        <p>Check back soon — new resources will appear here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="data/services.js"></script>
+<script src="data/insurance.js"></script>
+<script src="data/faqs.js"></script>
+<script src="data/blog-posts.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const grid = document.getElementById("blogGrid");
+    const empty = document.getElementById("blogEmpty");
+    if (!grid) return;
+
+    if (!BLOG_POSTS.length) {
+      empty.hidden = false;
+      return;
+    }
+
+    grid.innerHTML = BLOG_POSTS.map(function (post) {
+      const isInsurance = post.category === "Insurance";
+      const dateLabel = new Date(post.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      return `<article class="blog-card reveal${isInsurance ? " is-insurance" : ""}">
+        <div class="blog-thumb"><i class="fa-solid ${post.icon}" aria-hidden="true"></i></div>
+        <div class="blog-body">
+          <span class="blog-category">${post.category}</span>
+          <h3>${post.title}</h3>
+          <p>${post.excerpt}</p>
+          <div class="blog-meta">
+            <span>${dateLabel}</span>
+            <a href="blog-single.html?post=${post.slug}" class="card-link">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+    initScrollReveal();
+  });
+</script>
+</body>
+</html>

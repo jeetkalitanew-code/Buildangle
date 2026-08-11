@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Article | Build Angle</title>
+<meta name="description" id="pageDescription" content="Read this article from Build Angle's resources section.">
+<link rel="canonical" href="https://buildangle.in/blog-single.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build Angle">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-whatsapp-message="Hello, I have a question about one of your articles.">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header id="site-header" class="site-header"></header>
+
+<main id="main-content" tabindex="-1">
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="index.html">Home</a></li><li><span aria-hidden="true">/</span> <a href="blog.html">Resources</a></li><li><span aria-hidden="true">/</span> <span id="breadcrumbTitle">Article</span></li></ol>
+      </nav>
+      <span class="eyebrow" id="articleCategory" style="color:#fff;opacity:0.85;"></span>
+      <h1 id="articleTitle">Article</h1>
+      <p id="articleMeta"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <article class="reveal" id="articleContent"></article>
+
+      <div class="disclaimer-box reveal" style="margin-top:2.5rem;">
+        <strong>Note:</strong> This article is sample placeholder content used to demonstrate the blog layout. Replace with reviewed, factually accurate content before publishing.
+      </div>
+
+      <div class="cta-banner reveal" style="margin-top:2.5rem;">
+        <div><h2>Have a Question?</h2><p>Get in touch and our team will help.</p></div>
+        <button type="button" class="btn btn-ghost" data-open-modal>Talk to Us</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="data/services.js"></script>
+<script src="data/insurance.js"></script>
+<script src="data/faqs.js"></script>
+<script src="data/blog-posts.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("post");
+    const post = BLOG_POSTS.find(function (p) { return p.slug === slug; }) || BLOG_POSTS[0];
+    if (!post) return;
+
+    const dateLabel = new Date(post.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+
+    document.getElementById("pageTitle").textContent = post.title + " | Build Angle";
+    document.getElementById("pageDescription").setAttribute("content", post.excerpt);
+    document.getElementById("breadcrumbTitle").textContent = post.title;
+    document.getElementById("articleCategory").textContent = post.category;
+    document.getElementById("articleTitle").textContent = post.title;
+    document.getElementById("articleMeta").textContent = "Published " + dateLabel;
+    document.getElementById("articleContent").innerHTML = post.content;
+
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": post.title,
+      "datePublished": post.date,
+      "author": { "@type": "Organization", "name": "Build Angle" },
+      "publisher": { "@type": "Organization", "name": "Build Angle" }
+    });
+    document.head.appendChild(ld);
+  });
+</script>
+</body>
+</html>

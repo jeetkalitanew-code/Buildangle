@@ -1,0 +1,238 @@
+/* =========================================================
+   BUILD ANGLE — Component stylesheet
+   Cards, forms, modal, accordion, process steps, testimonials,
+   blog cards, badges, alerts, misc UI patterns.
+   ========================================================= */
+
+/* ---------- Generic card ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
+
+/* ---------- "How Can We Help" split cards ---------- */
+.help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.help-card {
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.help-card.is-business { background: linear-gradient(155deg, var(--primary) 0%, var(--accent-dark) 130%); }
+.help-card.is-insurance { background: linear-gradient(155deg, var(--insurance-dark) 0%, var(--insurance) 130%); }
+.help-card .help-icon {
+  width: 56px; height: 56px; border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+.help-card h3 { font-size: 1.5rem; }
+.help-card p { color: rgba(255,255,255,0.85); }
+.help-card ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; margin: 0.5rem 0 1rem; }
+.help-card ul li { font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.92); }
+.help-card ul li i { font-size: 0.7rem; color: rgba(255,255,255,0.7); }
+.help-card .btn { align-self: flex-start; }
+
+/* ---------- Split section: One Company Two Solutions ---------- */
+.split-section { display: grid; grid-template-columns: 1fr 1fr; }
+.split-panel { padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem); color: #fff; }
+.split-panel.is-business { background: var(--primary); }
+.split-panel.is-insurance { background: var(--insurance); }
+.split-panel .eyebrow { color: rgba(255,255,255,0.75); }
+.split-panel h3 { font-size: 1.9rem; margin-bottom: 1rem; color: #fff; }
+.split-panel p { color: rgba(255,255,255,0.88); margin-bottom: 1.5rem; max-width: 420px; }
+
+/* ---------- Service / Insurance grid cards ---------- */
+.service-card { display: flex; flex-direction: column; gap: 1rem; }
+.service-card .icon-wrap {
+  width: 52px; height: 52px; border-radius: var(--radius-sm);
+  background: var(--accent-tint); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+.service-card.is-insurance .icon-wrap { background: var(--insurance-tint); color: var(--insurance-dark); }
+.service-card h3 { font-size: 1.15rem; }
+.service-card p { color: var(--muted); font-size: 0.92rem; flex: 1; }
+.service-card .card-link { font-weight: 600; font-size: 0.9rem; color: var(--accent); display: inline-flex; align-items: center; gap: 0.4rem; }
+.service-card.is-insurance .card-link { color: var(--insurance-dark); }
+.service-card .card-link i { transition: transform var(--transition); }
+.service-card .card-link:hover i { transform: translateX(3px); }
+
+/* ---------- Process steps ---------- */
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+.process-step {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 1.75rem; position: relative;
+}
+.process-step .step-number { font-size: 2.25rem; font-weight: 800; color: var(--accent-tint); -webkit-text-stroke: 1.5px var(--accent); color: transparent; margin-bottom: 0.75rem; display: block; }
+.process-step h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.process-step p { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Why choose us ---------- */
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.feature-card { text-align: left; padding: 1.75rem; }
+.feature-card i { font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem; display: block; }
+.feature-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.feature-card p { color: var(--muted); font-size: 0.9rem; }
+
+.trust-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+.trust-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.95rem; }
+.trust-list li i { color: var(--success); margin-top: 0.2rem; }
+
+/* ---------- Stats ---------- */
+.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
+.stat-item .stat-value { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--primary); }
+.stat-item .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+.stat-item .stat-note { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; font-style: italic; }
+
+/* ---------- Testimonials ---------- */
+.testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.testimonial-card { padding: 1.75rem; }
+.testimonial-card .stars { color: #E8A63B; margin-bottom: 0.9rem; font-size: 0.9rem; }
+.testimonial-card p.quote { font-size: 0.95rem; color: var(--text); margin-bottom: 1.25rem; }
+.testimonial-card .author { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-avatar {
+  width: 42px; height: 42px; border-radius: 50%; background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary);
+}
+.author-name { font-weight: 700; font-size: 0.9rem; }
+.author-role { font-size: 0.8rem; color: var(--muted); }
+.placeholder-badge {
+  display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); background: var(--surface); padding: 0.2rem 0.5rem;
+  border-radius: 999px; margin-top: 0.75rem;
+}
+
+/* ---------- Accordion / FAQ ---------- */
+.accordion { border-top: 1px solid var(--border); }
+.accordion-item { border-bottom: 1px solid var(--border); }
+.accordion-trigger {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.25rem 0.25rem; text-align: left; font-weight: 600; font-size: 1rem;
+}
+.accordion-trigger i { transition: transform var(--transition); color: var(--accent); flex-shrink: 0; }
+.accordion-trigger[aria-expanded="true"] i { transform: rotate(180deg); }
+.accordion-panel { padding: 0 0.25rem 1.25rem; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Forms ---------- */
+.site-form { display: flex; flex-direction: column; gap: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.88rem; font-weight: 600; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: #fff; transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); outline: none; }
+.form-group input.has-error,
+.form-group select.has-error,
+.form-group textarea.has-error { border-color: var(--danger); }
+.form-error { color: var(--danger); font-size: 0.8rem; min-height: 1em; }
+.form-success {
+  background: var(--success-tint); color: var(--success); border: 1px solid var(--success);
+  padding: 0.9rem 1rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600;
+}
+.form-hint { font-size: 0.8rem; color: var(--muted); }
+fieldset.form-group { border: none; }
+.radio-group { display: flex; gap: 1.5rem; }
+.radio-group label { display: flex; align-items: center; gap: 0.4rem; font-weight: 500; }
+.form-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: var(--shadow-sm); }
+
+/* ---------- Enquiry modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(11,37,64,0.55);
+  display: flex; align-items: center; justify-content: center; padding: 1.5rem; backdrop-filter: blur(2px);
+}
+.modal-overlay[hidden] { display: none; }
+.modal {
+  background: #fff; border-radius: var(--radius-lg); max-width: 480px; width: 100%;
+  padding: 2rem; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+}
+.modal-close { position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: var(--danger-tint); color: var(--danger); }
+.modal h2 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.modal-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+body.modal-open { overflow: hidden; }
+
+/* ---------- Blog cards ---------- */
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+.blog-card { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.blog-thumb {
+  height: 170px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+.blog-card.is-insurance .blog-thumb { background: linear-gradient(135deg, var(--insurance-dark), var(--insurance)); }
+.blog-body { padding: 1.35rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+.blog-category { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+.blog-body h3 { font-size: 1.05rem; }
+.blog-body p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+.blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- Breadcrumb page top spacing already in style.css ---------- */
+
+/* ---------- CTA banners ---------- */
+.cta-banner {
+  border-radius: var(--radius-lg); padding: clamp(2rem, 4vw, 3.5rem); color: #fff;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+}
+.cta-banner.is-insurance { background: linear-gradient(135deg, var(--insurance-dark), var(--insurance)); }
+.cta-banner h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.cta-banner p { color: rgba(255,255,255,0.85); max-width: 480px; }
+
+/* ---------- Map placeholder ---------- */
+.map-placeholder {
+  border-radius: var(--radius-md); border: 1px dashed var(--border); background: var(--surface);
+  min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.6rem; color: var(--muted); text-align: center; padding: 2rem;
+}
+.map-placeholder i { font-size: 2rem; color: var(--accent); }
+
+/* ---------- Contact info list ---------- */
+.contact-info-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-info-item { display: flex; gap: 1rem; }
+.contact-info-item .icon-wrap {
+  width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--accent-tint); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.contact-info-item h3 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+.contact-info-item p, .contact-info-item a { font-size: 0.9rem; color: var(--muted); }
+.contact-info-item a:hover { color: var(--accent); }
+
+/* ---------- Badges / disclaimers ---------- */
+.disclaimer-box {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--insurance);
+  border-radius: var(--radius-sm); padding: 1.25rem 1.5rem; font-size: 0.88rem; color: var(--muted);
+}
+.disclaimer-box strong { color: var(--text); }
+
+/* ---------- Mobile sticky bar spacer (added on small screens via responsive.css) ---------- */
+
+/* ---------- 404 / empty states ---------- */
+.state-block { text-align: center; padding-block: 4rem; }
+.state-block i { font-size: 3rem; color: var(--accent); margin-bottom: 1.25rem; display: block; }
+.state-block h1 { font-size: 2rem; margin-bottom: 0.75rem; }
+.state-block p { color: var(--muted); margin-bottom: 1.75rem; }
+
+/* ---------- Pagination ---------- */
+.pagination { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2.5rem; }
+.pagination a, .pagination span {
+  width: 40px; height: 40px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); font-size: 0.9rem; font-weight: 600;
+}
+.pagination a:hover { border-color: var(--accent); color: var(--accent); }
+.pagination .is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Table (used sparingly) ---------- */
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table th, .info-table td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.info-table th { color: var(--muted); font-weight: 600; }

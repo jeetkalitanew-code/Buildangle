@@ -1,0 +1,119 @@
+/* =========================================================
+   BUILD ANGLE — Responsive stylesheet
+   Mobile-first adjustments layered on top of style.css / components.css.
+   Tested breakpoints: 1920, 1440, 1024, 768, 425, 375, 320
+   ========================================================= */
+
+/* ---------- ≤1024px : tablet ---------- */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .process-grid,
+  .feature-grid,
+  .testimonial-grid,
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+}
+
+/* ---------- ≤900px : navigation collapse ---------- */
+@media (max-width: 900px) {
+  .main-nav {
+    position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+    background: #fff; padding: 1rem 1.5rem 2rem; overflow-y: auto;
+    transform: translateY(-12px); opacity: 0; visibility: hidden;
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+    z-index: 850;
+  }
+  .main-nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-list { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  .nav-list > li > a,
+  .nav-link.dropdown-toggle { width: 100%; padding: 0.9rem 0.5rem; font-size: 1rem; justify-content: space-between; }
+  .dropdown-menu {
+    position: static; box-shadow: none; border: none; opacity: 1; visibility: visible; transform: none;
+    max-height: 0; overflow: hidden; padding: 0 0 0 1rem; transition: max-height var(--transition);
+  }
+  .has-dropdown.is-open .dropdown-menu { max-height: 480px; padding: 0.5rem 0 0.5rem 1rem; }
+  .header-actions .btn-sm.btn-primary { display: none; }
+  .hamburger { display: flex; }
+  body.nav-open { overflow: hidden; }
+}
+
+@media (min-width: 901px) {
+  .mobile-action-bar { display: none !important; }
+}
+
+/* ---------- ≤768px : general mobile layout ---------- */
+@media (max-width: 768px) {
+  .help-grid,
+  .split-section,
+  .form-row,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .process-grid,
+  .feature-grid,
+  .testimonial-grid,
+  .blog-grid,
+  .trust-list { grid-template-columns: 1fr; }
+
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; }
+  .footer-about { grid-column: span 2; }
+
+  .hero-actions .btn,
+  .cta-banner .btn { width: 100%; }
+  .hero-actions { flex-direction: column; }
+
+  .help-card ul { grid-template-columns: 1fr; }
+
+  .section { padding-block: 2.5rem; }
+
+  /* Mobile sticky action bar */
+  .mobile-action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 850;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(11,37,64,0.08);
+  }
+  .mobile-action-bar a,
+  .mobile-action-bar button {
+    display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+    padding: 0.65rem 0; font-size: 0.72rem; font-weight: 600; color: var(--primary);
+  }
+  .mobile-action-bar i { font-size: 1.1rem; color: var(--accent); }
+  body { padding-bottom: 64px; }
+
+  .whatsapp-float { bottom: 5.5rem; right: 1rem; width: 52px; height: 52px; font-size: 1.4rem; }
+  .back-to-top { bottom: 10rem; right: 1rem; }
+}
+
+/* ---------- ≤480px : small phones ---------- */
+@media (max-width: 480px) {
+  .container { padding-inline: 1rem; }
+  .stats-strip { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-about { grid-column: span 1; }
+  .footer-bottom-inner { flex-direction: column; align-items: flex-start; }
+  .hero h1 { font-size: 1.9rem; }
+  .modal { padding: 1.5rem; }
+  .cookie-notice { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: 1rem; }
+  .cta-banner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- ≤360px : smallest supported ---------- */
+@media (max-width: 360px) {
+  .logo-text { display: none; }
+  .hero h1 { font-size: 1.6rem; }
+  .section-head h2 { font-size: 1.5rem; }
+}
+
+/* ---------- ≥1440px : large desktop ---------- */
+@media (min-width: 1440px) {
+  :root { --container-w: 1320px; }
+}
+
+/* ---------- ≥1025px : two-column hero with visual ---------- */
+@media (min-width: 1025px) {
+  .hero-inner.has-visual { grid-template-columns: 1.1fr 0.9fr; }
+}
